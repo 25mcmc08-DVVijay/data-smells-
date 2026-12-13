@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Smell Detector</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>Data Smell Detector</h2>
+        <p>Data Quality Analysis System</p>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#upload">Upload Dataset</a>
+            <a href="#profile">Dataset Profile</a>
+            <a href="#smells">Data Smells</a>
+            <a href="#quality">Quality Assessment</a>
+            <a href="#recommendations">Recommendations</a>
+            <a href="#reports">Reports</a>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Dashboard Header -->
+        <header id="dashboard">
+            <h1>Data Quality Dashboard</h1>
+            <p>
+                Automated Data Smell Detection and
+                Data Quality Analysis System
+            </p>
+        </header>
+
+        <!-- Dataset Upload -->
+        <section id="upload" class="panel">
+
+            <h2>Upload Dataset</h2>
+
+            <p>Select a CSV file to analyze its data quality.</p>
+
+            <input type="file" id="csvFile" accept=".csv">
+
+            <button id="analyzeBtn">
+                Analyze Dataset
+            </button>
+
+            <p id="fileStatus">No file selected</p>
+
+        </section>
+
+        <!-- Dataset Overview -->
+        <section id="profile" class="panel">
+
+            <h2>Dataset Overview</h2>
+
+            <div class="summary-cards">
+
+                <div class="card">
+                    <h3>Total Rows</h3>
+                    <p id="totalRows">--</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Columns</h3>
+                    <p id="totalColumns">--</p>
+                </div>
+
+                <div class="card">
+                    <h3>Missing Values</h3>
+                    <p id="missingValues">--</p>
+                </div>
+
+                <div class="card">
+                    <h3>Duplicate Records</h3>
+                    <p id="duplicateRecords">--</p>
+                </div>
+
+            </div>
+
+            <!-- Dataset Preview -->
+            <h2>Dataset Preview</h2>
+
+            <div class="table-container">
+                <table id="previewTable">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <p id="previewStatus">
+                Upload a dataset to view records.
+            </p>
+
+            <!-- Column Information -->
+            <h2>Column Information</h2>
+
+            <div class="table-container">
+                <table id="profileTable">
+                    <thead>
+                        <tr>
+                            <th>Column Name</th>
+                            <th>Data Type</th>
+                            <th>Missing Values</th>
+                            <th>Unique Values</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Data Smell Detection -->
+        <section id="smells" class="panel">
+
+            <h2>Data Smell Detection Results</h2>
+
+            <div class="table-container">
+
+                <table id="smellTable">
+
+                    <thead>
+                        <tr>
+                            <th>Data Smell</th>
+                            <th>Detected Count</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Missing Values</td>
+                            <td id="smellMissing">--</td>
+                            <td>Awaiting Analysis</td>
+                        </tr>
+
+                        <tr>
+                            <td>Duplicate Records</td>
+                            <td id="smellDuplicates">--</td>
+                            <td>Awaiting Analysis</td>
+                        </tr>
+
+                        <tr>
+                            <td>Inconsistent Capitalization</td>
+                            <td id="capitalizationCount">--</td>
+                            <td>Awaiting Analysis</td>
+                        </tr>
+
+                        <tr>
+                            <td>Numerical Outliers</td>
+                            <td id="outlierCount">--</td>
+                            <td>Awaiting Analysis</td>
+                        </tr>
+
+                        <tr>
+                            <td>Constant Columns</td>
+                            <td id="constantCount">--</td>
+                            <td>Awaiting Analysis</td>
+                        </tr>
+
+                        <tr>
+                            <td>Unique Identifiers</td>
+                            <td id="uniqueIdCount">--</td>
+                            <td>Awaiting Analysis</td>
+                        </tr>
+
+                        <tr>
+                            <td>Correlated Features</td>
+                            <td id="correlatedCount">--</td>
+                            <td>Awaiting Analysis</td>
+                        </tr>
+
+                        <tr>
+                            <td>Numerical Strings</td>
+                            <td id="numericStringCount">--</td>
+                            <td>Awaiting Analysis</td>
+                        </tr>
+
+                        <tr>
+                            <td>Inconsistent Formats</td>
+                            <td id="formatCount">--</td>
+                            <td>Awaiting Analysis</td>
+                        </tr>
+
+                        <tr>
+                            <td>Imbalanced Categories</td>
+                            <td id="imbalanceCount">--</td>
+                            <td>Pending Implementation</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Visualization -->
+            <h2>Data Smell Visualization</h2>
+
+            <canvas id="smellChart"></canvas>
+
+        </section>
+
+        <!-- Data Quality Assessment -->
+        <section id="quality" class="panel">
+
+            <h2>Data Quality Assessment</h2>
+
+            <div class="quality-score">
+                <h3>Overall Quality Score</h3>
+                <p id="qualityScore">--</p>
+            </div>
+
+            <progress id="qualityProgress"
+                      value="0" max="100">
+            </progress>
+
+            <p id="qualityStatus">
+                Pending implementation
+            </p>
+
+        </section>
+
+        <!-- Recommendations -->
+        <section id="recommendations" class="panel">
+
+            <h2>Data Improvement Recommendations</h2>
+
+            <ul id="recommendationList">
+                <li>Pending implementation</li>
+            </ul>
+
+        </section>
+
+        <!-- Report Generation -->
+        <section id="reports" class="panel">
+
+            <h2>Analysis Report</h2>
+
+            <p>Download the dataset analysis results.</p>
+
+            <button id="downloadBtn" disabled>
+                Download Report
+            </button>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>Automated Data Smell Detection and
+               Data Quality Analysis System</p>
+        </footer>
+
+    </main>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Connect JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
